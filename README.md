@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/header.svg" alt="Abhishek Baranwal, DevOps / Platform / SRE / AI Engineer" width="100%">
+<img src="header.svg" alt="Abhishek Baranwal, DevOps / Platform / SRE / AI Engineer" width="100%">
 
 <h1><a href="https://www.linkedin.com/in/abhishekbaranwal">Hi <img src="https://raw.githubusercontent.com/ABSphreak/ABSphreak/master/gifs/Hi.gif" alt="waving hand" width="30"> I am Abhishek Baranwal</a></h1>
 
@@ -196,7 +196,7 @@ Abhiknoldur/
 │   ├── link-checker.agent.md          checks the profile
 │   ├── mcp-builder.agent.md           builds MCP servers
 │   └── agent-deployer.agent.md        prepares agent releases
-├── assets/header.svg                  animated banner
+├── header.svg                  animated banner
 ├── Devops.jpeg                        DevOps loop picture
 ├── cert--badge.jpg                    certification badge
 └── devops-roadmap.png                 roadmap below
