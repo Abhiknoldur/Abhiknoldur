@@ -46,8 +46,20 @@
     height: 100%;
     background: var(--bg);
     overflow: hidden;
-    z-index: 0;
+    z-index: -1;
     pointer-events: none;
+    opacity: 0.4;
+  }
+
+  #space-bg::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(3, 8, 16, 0.6), rgba(3, 8, 16, 0.3));
+    z-index: 1;
   }
 
   .star {
@@ -56,12 +68,12 @@
     height: 1px;
     background: #ffffff;
     border-radius: 50%;
-    box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 1px rgba(255, 255, 255, 0.3);
   }
 
-  .star.small { width: 1px; height: 1px; opacity: 0.6; box-shadow: 0 0 1px rgba(255, 255, 255, 0.4); }
-  .star.medium { width: 2px; height: 2px; opacity: 0.8; box-shadow: 0 0 3px rgba(255, 255, 255, 0.6); }
-  .star.large { width: 3px; height: 3px; opacity: 1; box-shadow: 0 0 4px rgba(103, 232, 249, 0.5); }
+  .star.small { width: 1px; height: 1px; opacity: 0.3; box-shadow: 0 0 1px rgba(255, 255, 255, 0.2); }
+  .star.medium { width: 2px; height: 2px; opacity: 0.4; box-shadow: 0 0 2px rgba(255, 255, 255, 0.3); }
+  .star.large { width: 3px; height: 3px; opacity: 0.5; box-shadow: 0 0 3px rgba(103, 232, 249, 0.3); }
 
   .rocket {
     position: absolute;
@@ -71,11 +83,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    opacity: 0.2;
   }
 
   body {
     position: relative;
-    z-index: 1;
+    z-index: 0;
+    background-color: var(--bg);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
@@ -590,7 +604,7 @@
   
   // Create stars
   function createStars() {
-    const starCount = 250;
+    const starCount = 80;
     for (let i = 0; i < starCount; i++) {
       const star = document.createElement('div');
       const sizes = ['small', 'medium', 'large'];
@@ -605,7 +619,7 @@
   
   // Create rockets
   function createRockets() {
-    const rocketCount = 12;
+    const rocketCount = 4;
     const rocket = '🚀';
     for (let i = 0; i < rocketCount; i++) {
       const rocketEl = document.createElement('div');
@@ -613,8 +627,8 @@
       rocketEl.textContent = rocket;
       rocketEl.style.left = Math.random() * 100 + '%';
       rocketEl.style.top = Math.random() * 70 + '%';
-      const duration = 10 + Math.random() * 15;
-      const delay = Math.random() * 8;
+      const duration = 15 + Math.random() * 20;
+      const delay = Math.random() * 10;
       rocketEl.style.animation = `drift-rocket ${duration}s linear ${delay}s infinite`;
       bg.appendChild(rocketEl);
     }
