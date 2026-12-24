@@ -1267,14 +1267,21 @@
     card.addEventListener('pointerleave', () => (card.style.transform = ''));
   });
 
-  /* ---------- Music: slow chords made in the browser. Browsers allow sound only after a click or a key. ---------- */
+  /* ---------- Music: slow chords made in the browser. It starts as soon as the browser allows sound. ---------- */
 
   const music = find('music'), hint = find('hint');
   const chords = [[73.4, 146.8, 220, 349.2], [58.3, 116.5, 233.1, 293.7], [87.3, 130.8, 261.6, 349.2], [65.4, 130.8, 196, 329.6]];
-  let audio, player;
+  const gestures = ['pointerdown', 'pointerup', 'click', 'keydown'];
+  let audio, player, off = false;
 
+  /** Builds the music once, then asks the browser to play it. A tab in the background waits until you open it. */
   function play() {
-    if (audio) return;
+    off = false;
+    if (document.hidden) return;
+    if (!audio) build();
+    audio.resume().catch(() => {});
+  }
+  function build() {
     audio = new (window.AudioContext || window.webkitAudioContext)();
     const start = audio.currentTime;
     const out = audio.createGain();
@@ -1305,41 +1312,54 @@
     });
     let count = 0, next = start + .08;
     const schedule = () => {
+      if (audio?.state !== 'running') return;
       for (; next < audio.currentTime + 4; next += 9, count++) {
         const chord = chords[count % chords.length];
         chord.forEach((hz) => note(hz, next, 12, .12, 'sawtooth', 3.2));
         for (let i = 0; i < 4; i++) note(chord[1 + (i + count) % 3] * 2, next + 1.4 + i * 1.8, 1.6, .12, 'sine', .05);
       }
     };
-    schedule();
+    /* Notes are made only once the sound is on. */
+    audio.onstatechange = () => { show(); schedule(); };
     player = setInterval(schedule, 1000);
-    audio.resume();
-    music.setAttribute('aria-pressed', true);
-    music.title = 'Stop the music';
-    hint.hidden = true;
+    audio.onstatechange();
   }
   function stop() {
+    off = true;
     clearInterval(player);
+    audio.onstatechange = null;
     audio.close();
     audio = null;
-    music.setAttribute('aria-pressed', false);
-    music.title = 'Play the music';
+    show();
+  }
+  /** The button and the hint show what you can really hear. */
+  function show() {
+    const on = audio?.state === 'running';
+    music.setAttribute('aria-pressed', on);
+    music.title = on ? 'Stop the music' : 'Play the music';
+    if (!on) return;
+    hint.hidden = true;
+    gestures.forEach((name) => removeEventListener(name, first, true));
   }
 
-  /* The first click or key press anywhere starts it. The button turns it off and on. */
+  /* It tries when the page opens. If the browser blocks that, the first click, tap or key anywhere starts it. */
   const first = (event) => {
-    removeEventListener('click', first, true);
-    removeEventListener('keydown', first, true);
     if (!event.target.closest?.('#music')) play();
   };
-  addEventListener('click', first, true);
-  addEventListener('keydown', first, true);
-  music.addEventListener('click', () => (audio ? stop() : play()));
-  document.addEventListener('visibilitychange', () => audio?.[document.hidden ? 'suspend' : 'resume']());
+  gestures.forEach((name) => addEventListener(name, first, true));
+  music.addEventListener('click', () => (audio?.state === 'running' ? stop() : play()));
+  document.addEventListener('visibilitychange', () => (document.hidden ? audio?.suspend() : off || play()));
+  play();
+
+  /** Says how to start the music, but only if the browser blocked it. */
+  function remind() {
+    if (document.hidden) return document.addEventListener('visibilitychange', remind, { once: true });
+    setTimeout(() => (hint.hidden = off || audio?.state === 'running' || scrollY > 0), 600);
+    setTimeout(() => (hint.hidden = true), 9600);
+  }
   if (matchMedia('(pointer: coarse)').matches) hint.textContent = 'Tap anywhere for music';
-  hint.hidden = false;
-  setTimeout(() => (hint.hidden = true), 9000);
   addEventListener('scroll', () => (hint.hidden = true), { once: true, passive: true });
+  remind();
 })();
 </script>
 </body>
