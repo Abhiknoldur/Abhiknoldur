@@ -17,9 +17,9 @@
 <style>
   :root {
     color-scheme: dark;
-    --bg: #061224;
-    --raised: #0b2033;
-    --line: #1d4257;
+    --bg: #030810;
+    --raised: #05101a;
+    --line: #0f1f2e;
     --text: #e8f1f7;
     --muted: #a3b8c7;
     --cyan: #67e8f9;
@@ -54,13 +54,14 @@
     position: absolute;
     width: 1px;
     height: 1px;
-    background: white;
+    background: #ffffff;
     border-radius: 50%;
+    box-shadow: 0 0 2px rgba(255, 255, 255, 0.5);
   }
 
-  .star.small { width: 1px; height: 1px; opacity: 0.5; }
-  .star.medium { width: 2px; height: 2px; opacity: 0.7; }
-  .star.large { width: 3px; height: 3px; opacity: 0.9; }
+  .star.small { width: 1px; height: 1px; opacity: 0.6; box-shadow: 0 0 1px rgba(255, 255, 255, 0.4); }
+  .star.medium { width: 2px; height: 2px; opacity: 0.8; box-shadow: 0 0 3px rgba(255, 255, 255, 0.6); }
+  .star.large { width: 3px; height: 3px; opacity: 1; box-shadow: 0 0 4px rgba(103, 232, 249, 0.5); }
 
   .rocket {
     position: absolute;
@@ -589,10 +590,11 @@
   
   // Create stars
   function createStars() {
-    const starCount = 150;
+    const starCount = 250;
     for (let i = 0; i < starCount; i++) {
       const star = document.createElement('div');
-      star.className = 'star ' + ['small', 'medium', 'large'][Math.floor(Math.random() * 3)];
+      const sizes = ['small', 'medium', 'large'];
+      star.className = 'star ' + sizes[Math.floor(Math.random() * sizes.length)];
       star.style.left = Math.random() * 100 + '%';
       star.style.top = Math.random() * 100 + '%';
       star.style.animationDelay = Math.random() * 3 + 's';
@@ -603,16 +605,16 @@
   
   // Create rockets
   function createRockets() {
-    const rocketCount = 8;
+    const rocketCount = 12;
     const rocket = '🚀';
     for (let i = 0; i < rocketCount; i++) {
       const rocketEl = document.createElement('div');
       rocketEl.className = 'rocket';
       rocketEl.textContent = rocket;
       rocketEl.style.left = Math.random() * 100 + '%';
-      rocketEl.style.top = Math.random() * 60 + '%';
-      const duration = 8 + Math.random() * 12;
-      const delay = Math.random() * 5;
+      rocketEl.style.top = Math.random() * 70 + '%';
+      const duration = 10 + Math.random() * 15;
+      const delay = Math.random() * 8;
       rocketEl.style.animation = `drift-rocket ${duration}s linear ${delay}s infinite`;
       bg.appendChild(rocketEl);
     }
