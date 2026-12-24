@@ -8,6 +8,8 @@
 <img height="30" src="https://img.shields.io/badge/Youtube-%23E4405F.svg?&style=for-the-badge&logo=Youtube&logoColor=white" alt="YouTube">
 <a href="https://www.linkedin.com/in/abhishekbaranwal"><img height="30" src="https://img.shields.io/badge/linkedin-blue.svg?&style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 
+[![Profile](https://img.shields.io/badge/Profile-live_site-0e7490?style=for-the-badge&logo=github&logoColor=white&labelColor=0b1b2b)](https://abhiknoldur.github.io/Abhiknoldur/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-live_site-0A66C2?style=for-the-badge&logo=github&logoColor=white&labelColor=0b1b2b)](https://abhiknoldur.github.io/portfolio/)<br>
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-abhishekbaranwal-0A66C2?style=for-the-badge&labelColor=0b1b2b)](https://www.linkedin.com/in/abhishekbaranwal)
 [![Blog](https://img.shields.io/badge/Blog-WordPress-0e7490?style=for-the-badge&logo=wordpress&logoColor=white&labelColor=0b1b2b)](https://abhishekbaranwal10.wordpress.com/author/abhishekbaranwal10/)
 [![HackerRank](https://img.shields.io/badge/HackerRank-Aviburn-047857?style=for-the-badge&logo=hackerrank&logoColor=white&labelColor=0b1b2b)](https://www.hackerrank.com/Aviburn)
@@ -45,7 +47,7 @@ reach_me: https://www.linkedin.com/in/abhishekbaranwal
 
 ### 🔗 Find me here
 
-[Wordpress](https://abhishekbaranwal10.wordpress.com/author/abhishekbaranwal10/) · [Wordpress11](https://abhishekbaranwal11.wordpress.com/) · [HackerRank](https://www.hackerrank.com/Aviburn) · [Gmail](https://gmail.com) · [LinkedIn](https://www.linkedin.com/in/abhishekbaranwal) · [LinkedIn India](https://in.linkedin.com/in/abhishekbaranwal?trk=profile-badge) · [Facebook](https://www.facebook.com/AviBurn)
+[Profile](https://abhiknoldur.github.io/Abhiknoldur/) · [Portfolio](https://abhiknoldur.github.io/portfolio/) · [Wordpress](https://abhishekbaranwal10.wordpress.com/author/abhishekbaranwal10/) · [Wordpress11](https://abhishekbaranwal11.wordpress.com/) · [HackerRank](https://www.hackerrank.com/Aviburn) · [Gmail](https://gmail.com) · [LinkedIn](https://www.linkedin.com/in/abhishekbaranwal) · [LinkedIn India](https://in.linkedin.com/in/abhishekbaranwal?trk=profile-badge) · [Facebook](https://www.facebook.com/AviBurn)
 
 ## 🧰 My Tech Toolbox
 
@@ -139,9 +141,30 @@ flowchart LR
 | **5. Operate** | Watch quality, reliability and cost, and fix what users run into |
 | **6. Hand over** | Leave runbooks, documentation and a team that can run it |
 
-## 🏅 Certification
+## 🕹️ Projects
 
 <table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://abhiknoldur.github.io/portfolio/"><img src="portfolio-screenshot.jpg" alt="Portfolio home page, with name, role and buttons next to a ringed planet and a rocket" width="100%"></a><br>
+<strong><a href="https://abhiknoldur.github.io/portfolio/">Portfolio</a></strong><br>
+My portfolio site: impact, projects, certifications and a page agent you can ask about my work.
+</td>
+<td width="50%" valign="top">
+<a href="https://abhiknoldur.github.io/devopsArcade/"><img src="arcade-screenshot.png" alt="DevOps Arcade, with six arcade machines from Pipeline Tetris to Prod Outage" width="100%"></a><br>
+<strong><a href="https://abhiknoldur.github.io/devopsArcade/">DevOps Arcade</a></strong><br>
+Six browser games about getting software to production and keeping it there. Every enemy, block and power-up is something you will meet on the job.
+</td>
+</tr>
+</table>
+
+## 🏅 Certifications
+
+<table>
+<tr>
+<td width="200" align="center"><a href="https://learn.microsoft.com/en-us/users/abhishekbaranwal-3187/credentials/a6510e0438d053b3"><img src="azure-ai-badge.svg" alt="Microsoft Certified Fundamentals badge" width="100"></a></td>
+<td><strong>Microsoft Certified: Azure AI Fundamentals</strong><br>Microsoft, August 2025<br><a href="https://learn.microsoft.com/en-us/users/abhishekbaranwal-3187/credentials/a6510e0438d053b3">See it on Microsoft Learn</a></td>
+</tr>
 <tr>
 <td width="200"><a href="https://www.credly.com/badges/d67be2e7-35c6-4648-9e5a-3dfb224019ac"><img src="cert--badge.jpg" alt="AWS Certified Cloud Practitioner badge" width="180"></a></td>
 <td><strong>AWS Certified Cloud Practitioner</strong> (expired)<br>Earned within six months of starting to use AWS.<br><a href="https://www.credly.com/badges/d67be2e7-35c6-4648-9e5a-3dfb224019ac">See it on Credly</a></td>
@@ -191,15 +214,21 @@ The last two are general purpose: copy them into your own repo to use them.
 Abhiknoldur/
 ├── README.md                          this page
 ├── AGENTS.md                          rules every AI agent follows here
+├── index.html                         live profile page
+├── agentquest-demo.html               early version of the AgentQuest game
 ├── .github/agents/
 │   ├── profile-keeper.agent.md        edits the profile
 │   ├── link-checker.agent.md          checks the profile
 │   ├── mcp-builder.agent.md           builds MCP servers
 │   └── agent-deployer.agent.md        prepares agent releases
-├── header.svg                  animated banner
+├── header.svg                         animated banner
 ├── Devops.jpeg                        DevOps loop picture
-├── cert--badge.jpg                    certification badge
-└── devops-roadmap.png                 roadmap below
+├── portfolio-screenshot.jpg           portfolio picture
+├── arcade-screenshot.png              DevOps Arcade picture
+├── azure-ai-badge.svg                 Azure certification badge
+├── cert--badge.jpg                    AWS certification badge
+├── devops-roadmap.png                 roadmap below
+└── profile.jpeg                       office illustration, not used
 ```
 
 ## 📊 More

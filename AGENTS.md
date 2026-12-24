@@ -11,8 +11,8 @@ This is a GitHub profile repo. `README.md` is shown publicly on https://github.c
 
 ## Style
 
-- Section order: header, about, tech stack, agentic engineering, certification, writing, agents and files, more.
-- Keep the navy and cyan palette from `assets/header.svg`.
+- Section order: header, about, tech stack, agentic engineering, projects, certifications, writing, agents and files, more.
+- Keep the navy and cyan palette from `header.svg`.
 - Give every image alt text.
 - Prefer images stored in this repo over images hosted elsewhere.
 - GitHub removes `<script>`, `<style>` and inline styles from Markdown, so don't use them in `README.md`.
