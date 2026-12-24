@@ -153,6 +153,14 @@
   @keyframes run { to { stroke-dashoffset: -900; } }
   @keyframes pulse { 0%, 30%, 100% { background: #17637b; } 12% { background: var(--green); } }
   @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 15%, 45% { transform: rotate(16deg); } 30% { transform: rotate(-10deg); } }
+
+  .sound { position: fixed; right: 1rem; bottom: 1rem; z-index: 4; }
+  .sound button { min-width: 2.875rem; min-height: 2.875rem; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--text); font: 650 .9375rem/1 var(--sans); cursor: pointer; }
+  .sound button:hover { border-color: var(--cyan); }
+  .sound .hint { display: none; position: absolute; right: 0; bottom: 3.4rem; width: max-content; max-width: 16rem; padding: .4rem .7rem; border-radius: 6px; background: var(--raised); color: var(--muted); font-size: .8125rem; }
+  .sound.is-waiting .hint { display: block; }
+  .top .sites { display: flex; gap: .5rem; }
+  .top .sites a { min-height: 2.75rem; padding: 0 .85rem; border: 1px solid var(--line); border-radius: 8px; font-weight: 650; font-size: .875rem; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .wave, .loop .run, .stages li::after { animation: none; }
@@ -174,6 +182,10 @@
       <li><a href="#projects">Projects</a></li>
       <li><a href="#writing">Writing</a></li>
     </ul>
+    <p class="sites">
+      <a href="https://abhiknoldur.github.io/portfolio/">Portfolio</a>
+      <a href="https://abhiknoldur.github.io/devopsArcade/">Arcade</a>
+    </p>
   </nav>
 </header>
 
@@ -189,6 +201,8 @@
           <a class="btn" href="https://github.com/Abhiknoldur"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
           <a class="btn" href="https://abhishekbaranwal10.wordpress.com/author/abhishekbaranwal10/"><svg class="icon" aria-hidden="true"><use href="#i-wordpress"/></svg>Blog</a>
           <a class="btn" href="mailto:abhishek.baranwal06@gmail.com">Email</a>
+          <a class="btn main" href="https://abhiknoldur.github.io/portfolio/">Portfolio</a>
+          <a class="btn" href="https://abhiknoldur.github.io/devopsArcade/">DevOps Arcade</a>
         </div>
       </div>
       <svg class="loop" viewBox="755 70 370 160" role="img" aria-label="DevOps infinity loop">
@@ -360,6 +374,16 @@
           <p>An earlier version. You learn how agents work by repairing broken ones, starting with a 60-second challenge.</p>
           <a class="btn" href="agentquest-demo.html">Play the demo</a>
         </article>
+        <article class="game">
+          <h3>Portfolio</h3>
+          <p>The live site for this profile: impact, projects, certifications and a page agent you can ask about my work.</p>
+          <a class="btn" href="https://abhiknoldur.github.io/portfolio/">Open the portfolio</a>
+        </article>
+        <article class="game">
+          <h3>DevOps Arcade</h3>
+          <p>Six browser games about getting software to production and keeping it there. Every enemy, block and power-up is something you will meet on the job.</p>
+          <a class="btn" href="https://abhiknoldur.github.io/devopsArcade/">Play DevOps Arcade</a>
+        </article>
       </div>
       <p class="note">More code is in <a href="https://github.com/Abhiknoldur?tab=repositories">my GitHub repositories</a>.</p>
     </div>
@@ -418,6 +442,8 @@
   <div class="wrap">
     <p>Reach me on <a href="https://www.linkedin.com/in/abhishekbaranwal">LinkedIn</a> or at <a href="mailto:abhishek.baranwal06@gmail.com">abhishek.baranwal06@gmail.com</a>.</p>
     <ul>
+      <li><a href="https://abhiknoldur.github.io/portfolio/">Portfolio</a></li>
+      <li><a href="https://abhiknoldur.github.io/devopsArcade/">DevOps Arcade</a></li>
       <li><a href="https://github.com/Abhiknoldur">GitHub</a></li>
       <li><a href="https://abhishekbaranwal10.wordpress.com/">Blog</a></li>
       <li><a href="https://abhishekbaranwal11.wordpress.com/">Second blog</a></li>
@@ -426,5 +452,85 @@
     </ul>
   </div>
 </footer>
+
+<button class="sound is-waiting" type="button" id="music" aria-pressed="false">
+  <span class="hint">Click anywhere for music</span>
+  <span id="music-label">Music</span>
+</button>
+<script>
+(function () {
+  var chords = [[73.4, 146.8, 220, 349.2], [58.3, 116.5, 233.1, 293.7], [87.3, 130.8, 261.6, 349.2], [65.4, 130.8, 196, 329.6]];
+  var ctx, timer, on = false, btn = document.getElementById('music');
+  function start() {
+    if (on) return;
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    var out = ctx.createGain();
+    out.gain.setValueAtTime(0, ctx.currentTime);
+    out.gain.linearRampToValueAtTime(0.14, ctx.currentTime + 2);
+    var filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 720;
+    var delay = ctx.createDelay(2);
+    delay.delayTime.value = 0.65;
+    var fb = ctx.createGain();
+    fb.gain.value = 0.4;
+    filter.connect(out);
+    filter.connect(delay).connect(fb).connect(delay);
+    delay.connect(out).connect(ctx.destination);
+    function note(hz, at, length, vol, type, rise) {
+      [-6, 6].forEach(function (detune) {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.value = hz;
+        osc.detune.value = detune;
+        gain.gain.setValueAtTime(0, at);
+        gain.gain.linearRampToValueAtTime(vol, at + rise);
+        gain.gain.linearRampToValueAtTime(0, at + length);
+        osc.connect(gain).connect(filter);
+        osc.start(at);
+        osc.stop(at + length);
+      });
+    }
+    var index = 0, next = ctx.currentTime + 0.08;
+    function schedule() {
+      while (next < ctx.currentTime + 4) {
+        var chord = chords[index % chords.length];
+        chord.forEach(function (hz) { note(hz, next, 12, 0.12, 'sawtooth', 3.2); });
+        for (var i = 0; i < 4; i++) note(chord[1 + ((i + index) % 3)] * 2, next + 1.4 + i * 1.8, 1.6, 0.12, 'sine', 0.05);
+        index++;
+        next += 9;
+      }
+    }
+    schedule();
+    timer = setInterval(schedule, 1000);
+    ctx.resume();
+    on = true;
+    btn.setAttribute('aria-pressed', 'true');
+    btn.classList.remove('is-waiting');
+    document.getElementById('music-label').textContent = 'Mute';
+  }
+  function stop() {
+    if (!on) return;
+    clearInterval(timer);
+    ctx.close();
+    on = false;
+    btn.setAttribute('aria-pressed', 'false');
+    document.getElementById('music-label').textContent = 'Music';
+  }
+  function first(e) {
+    if (e.target && e.target.closest && e.target.closest('#music')) return;
+    start();
+    ['pointerdown', 'keydown'].forEach(function (n) { window.removeEventListener(n, first, true); });
+  }
+  ['pointerdown', 'keydown'].forEach(function (n) { window.addEventListener(n, first, true); });
+  btn.addEventListener('click', function () { on ? stop() : start(); });
+  document.addEventListener('visibilitychange', function () {
+    if (!ctx) return;
+    if (document.hidden) ctx.suspend();
+    else if (on) ctx.resume();
+  });
+})();
+</script>
 </body>
 </html>
